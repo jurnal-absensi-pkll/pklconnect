@@ -45,7 +45,7 @@
                 <span class="flex items-center gap-3">
                     <span>◷</span> Verifikasi Jurnal
                 </span>
-                @if($jurnalMenunggu > 0)
+                @if(($jurnalMenunggu ?? 0) > 0)
                     <span class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-1 rounded-full">
                         {{ $jurnalMenunggu }}
                     </span>
@@ -62,9 +62,17 @@
                 <span>▧</span> Rekap Jurnal
             </a>
 
-            <a href="{{ url('/guru/laporan') }}"
-               class="flex items-center gap-3 text-gray-600 font-semibold p-3 rounded-lg hover:bg-gray-100">
-                <span>▤</span> Laporan
+            <a href="{{ route('guru.notifikasi') }}"
+               class="flex items-center justify-between text-gray-600 font-semibold p-3 rounded-lg hover:bg-gray-100">
+                <span class="flex items-center gap-3">
+                    <span>♢</span> Notifikasi
+                </span>
+
+                @if(($totalBelumDibaca ?? 0) > 0)
+                    <span class="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-full">
+                        {{ $totalBelumDibaca }}
+                    </span>
+                @endif
             </a>
 
         </nav>
@@ -129,11 +137,6 @@
                     <a href="{{ url('/guru/rekap-absensi') }}"
                        class="border border-[#DFE2EC] text-[#172B4D] text-sm font-bold px-4 py-3 rounded-lg">
                         Rekap Absensi
-                    </a>
-
-                    <a href="{{ url('/guru/laporan') }}"
-                       class="bg-[#315B8A] text-white text-sm font-bold px-4 py-3 rounded-lg">
-                        Lihat Laporan PKL
                     </a>
                 </div>
 

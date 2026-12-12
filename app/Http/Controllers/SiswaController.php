@@ -10,7 +10,21 @@ class SiswaController extends Controller
 {
     public function dashboard()
     {
-        return view('siswa.dashboard');
+         $siswa = DB::table('siswa')
+        ->where('user_id', Auth::id())
+        ->first();
+
+    abort_if(!$siswa, 404, 'Data siswa tidak ditemukan.');
+
+    $totalBelumDibaca = DB::table('notifikasi')
+        ->where('user_id', Auth::id())
+        ->where('dibaca', false)
+        ->count();
+
+    return view('siswa.dashboard', compact(
+        'siswa',
+        'totalBelumDibaca'
+    ));
     }
 
     public function absensi()
